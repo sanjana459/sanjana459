@@ -87,7 +87,7 @@ Developed backend services, asynchronous media-processing pipelines, and LLM-pow
 
 ## 🌍 Open-Source Contributions
 
-**4 merged contributions across Apache Iceberg and pyparsing, plus 3 pull requests in review (December 2026).**
+**5 merged contributions across Apache Iceberg and pyparsing, plus 2 pull requests in review (December 2026).**
 
 ### 🔹 Apache Iceberg (PyIceberg)
 
@@ -122,10 +122,13 @@ pyparsing is a pure-Python parsing library downloaded more than 400 million time
 - Built a standalone grammar adapted from PyIceberg's row-filter parser and a 128-test regression suite covering expressions, operator precedence, malformed inputs, exception propagation, and error locations, run with and without packrat memoization.
 - The suite fails 34 tests on pyparsing 3.3.3 and passes all 128 on the fixed version. Merged by pyparsing's creator, Paul McGuire.
 - Fixed pyparsing's broken CI: the Python 3.9 job had been failing on every pull request because the runner no longer provided 3.9, cancelling all other jobs. Moved it to `ubuntu-24.04` and fixed a mypy type error. Merged.
+- Fixed `create_diagram()` crashing with railroad-diagrams 4.0, which no longer accepts arbitrary keyword arguments: pyparsing now passes `railroad.Diagram` only the arguments its signature accepts, so it works with both 3.x and 4.x. Added tests for both versions. Merged.
 
 🔗 [Merged Pull Request #760: Add parser test cases adapted from apache/iceberg-python](https://github.com/pyparsing/pyparsing/pull/760)
 
 🔗 [Merged Pull Request #765: Fix CI: run Python 3.9 on ubuntu-24.04, and fix mypy error](https://github.com/pyparsing/pyparsing/pull/765)
+
+🔗 [Merged Pull Request #762: Only pass railroad.Diagram the kwargs it accepts (fix create_diagram with railroad-diagrams 4.0)](https://github.com/pyparsing/pyparsing/pull/762)
 
 **Technologies:**
 
@@ -138,7 +141,6 @@ pyparsing is a pure-Python parsing library downloaded more than 400 million time
 | Project | Pull Request | What it does | Status |
 |---------|--------------|--------------|--------|
 | **Apache Airflow** | [#79126](https://github.com/apache/airflow/pull/79126) | Fixes a regression in the PostgreSQL provider where valid `bulk_dump` queries containing `$`, `;`, `/*` or `--` inside string literals were rejected as table names. Fuzz-tested against PostgreSQL's own parser (500,000 inputs) to keep SQL-injection protection intact. | Approved by a reviewer, awaiting maintainers |
-| **pyparsing** | [#762](https://github.com/pyparsing/pyparsing/pull/762) | Fixes `create_diagram()` crashing with railroad-diagrams 4.0 by passing `railroad.Diagram` only the arguments it accepts. | Maintainer: "changes look good", awaiting merge |
 | **SentrySearch** | [#110](https://github.com/ssrajadh/sentrysearch/pull/110) | Resets cached rotary-position (RoPE) state in the MLX embedding adapter so text queries don't reuse positions from earlier video embeddings. | Verified on Apple Silicon by the issue reporter, awaiting review |
 
 ---
