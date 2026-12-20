@@ -8,7 +8,7 @@
 
 🧠 Interested in distributed systems, applied AI, system reliability, and data infrastructure
 
-🌱 Open-source contributor to Apache Iceberg (PyIceberg) and pyparsing, with pull requests in review at Apache Airflow
+🌱 Open-source contributor to Apache Iceberg (PyIceberg) and pyparsing, with pull requests in review at Apache Airflow and pandera
 
 🌐 Portfolio: [sanjana-reddy-portfolio.vercel.app](https://sanjana-reddy-portfolio.vercel.app/)
 
@@ -87,7 +87,7 @@ Developed backend services, asynchronous media-processing pipelines, and LLM-pow
 
 ## 🌍 Open-Source Contributions
 
-**5 merged contributions across Apache Iceberg and pyparsing, plus 2 pull requests in review (December 2026).**
+**6 merged contributions across Apache Iceberg and pyparsing, plus 3 pull requests in review (December 2026).**
 
 ### 🔹 Apache Iceberg (PyIceberg)
 
@@ -123,12 +123,15 @@ pyparsing is a pure-Python parsing library downloaded more than 400 million time
 - The suite fails 34 tests on pyparsing 3.3.3 and passes all 128 on the fixed version. Merged by pyparsing's creator, Paul McGuire.
 - Fixed pyparsing's broken CI: the Python 3.9 job had been failing on every pull request because the runner no longer provided 3.9, cancelling all other jobs. Moved it to `ubuntu-24.04` and fixed a mypy type error. Merged.
 - Fixed `create_diagram()` crashing with railroad-diagrams 4.0, which no longer accepts arbitrary keyword arguments: pyparsing now passes `railroad.Diagram` only the arguments its signature accepts, so it works with both 3.x and 4.x. Added tests for both versions. Merged.
+- Diagnosed a second CI outage on pyparsing's master branch: the new mypy 2.5.0 release flagged existing code in `condition_as_parse_action`, failing the type-check job and cancelling every other job. Fixed it with a typing-only change that passes on both mypy 2.5.0 and 2.4.1. Merged within minutes.
 
 🔗 [Merged Pull Request #760: Add parser test cases adapted from apache/iceberg-python](https://github.com/pyparsing/pyparsing/pull/760)
 
 🔗 [Merged Pull Request #765: Fix CI: run Python 3.9 on ubuntu-24.04, and fix mypy error](https://github.com/pyparsing/pyparsing/pull/765)
 
 🔗 [Merged Pull Request #762: Only pass railroad.Diagram the kwargs it accepts (fix create_diagram with railroad-diagrams 4.0)](https://github.com/pyparsing/pyparsing/pull/762)
+
+🔗 [Merged Pull Request #785: Fix mypy 2.5 error in condition_as_parse_action](https://github.com/pyparsing/pyparsing/pull/785)
 
 **Technologies:**
 
@@ -142,6 +145,7 @@ pyparsing is a pure-Python parsing library downloaded more than 400 million time
 |---------|--------------|--------------|--------|
 | **Apache Airflow** | [#79126](https://github.com/apache/airflow/pull/79126) | Fixes a regression in the PostgreSQL provider where valid `bulk_dump` queries containing `$`, `;`, `/*` or `--` inside string literals were rejected as table names. Fuzz-tested against PostgreSQL's own parser (500,000 inputs) to keep SQL-injection protection intact. | Approved by a reviewer, awaiting maintainers |
 | **SentrySearch** | [#110](https://github.com/ssrajadh/sentrysearch/pull/110) | Resets cached rotary-position (RoPE) state in the MLX embedding adapter so text queries don't reuse positions from earlier video embeddings. | Verified on Apple Silicon by the issue reporter, awaiting review |
+| **pandera** | [#2816](https://github.com/unionai-oss/pandera/pull/2816) | Fixes `Check.isin` / `Check.notin` crashing on the Polars backend when the allowed values mix integers and floats (issue [#2815](https://github.com/unionai-oss/pandera/issues/2815), which I reported). Adds 7 regression tests. | Awaiting review |
 
 ---
 
