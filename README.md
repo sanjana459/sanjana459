@@ -8,7 +8,7 @@
 
 🧠 Interested in distributed systems, applied AI, system reliability, and data infrastructure
 
-🌱 Open-source contributor to Apache Iceberg (PyIceberg) and pyparsing
+🌱 Open-source contributor to Apache Iceberg (PyIceberg) and pyparsing, with pull requests in review at Apache Airflow
 
 🌐 Portfolio: [sanjana-reddy-portfolio.vercel.app](https://sanjana-reddy-portfolio.vercel.app/)
 
@@ -87,22 +87,28 @@ Developed backend services, asynchronous media-processing pipelines, and LLM-pow
 
 ## 🌍 Open-Source Contributions
 
-### 🔹 Apache Iceberg — PyIceberg
+**4 merged contributions across Apache Iceberg and pyparsing, plus 3 pull requests in review (December 2026).**
+
+### 🔹 Apache Iceberg (PyIceberg)
 
 **Open-Source Contributor | December 2026**
 
-Contributed to resolving a dependency regression affecting PyIceberg's row-filter parsing functionality.
+PyIceberg is the Python implementation of Apache Iceberg, an open table format for large analytic datasets.
 
-- Investigated a parsing regression introduced by pyparsing 3.3.3.
-- Updated PyIceberg's dependency lock file to pyparsing 3.3.4 following the upstream regression fix.
-- Validated the dependency update against 651 expression tests and 5,849 unit tests.
-- Connected upstream parser regression coverage with downstream dependency compatibility.
+- Traced a regression in pyparsing 3.3.3 that broke PyIceberg's row-filter expression parser.
+- Reported a row-filter bug: a string literal could not end with a backslash, and `\'` kept its backslash.
+- Reviewed the proposed fix and caught a regression in it: whitespace escapes such as `\t` and `\n` were being converted inside literals, so a value like `C:\temp` would silently change. The author applied my suggested change, and the fix was merged.
+- Authored the dependency upgrade that moved PyIceberg onto the fixed pyparsing 3.3.4 release, validated against PyIceberg's 5,849 unit tests (including 651 expression tests). Approved by two maintainers and merged.
 
-🔗 [Merged Pull Request #4858 — Bump pyparsing from 3.3.2 to 3.3.4](https://github.com/apache/iceberg-python/pull/4858)
+🔗 [Merged Pull Request #4858: Bump pyparsing from 3.3.2 to 3.3.4](https://github.com/apache/iceberg-python/pull/4858)
+
+🔗 [Issue #4839: Row filter parser: a string literal cannot end with a backslash](https://github.com/apache/iceberg-python/issues/4839)
+
+🔗 [Code review on merged Pull Request #4840: Fix row filter string literal parsing](https://github.com/apache/iceberg-python/pull/4840)
 
 **Technologies:**
 
-`Python` `PyIceberg` `Apache Iceberg` `Dependency Management` `Regression Testing`
+`Python` `PyIceberg` `Apache Iceberg` `pyparsing` `uv` `Dependency Management` `Code Review` `Regression Testing`
 
 ---
 
@@ -110,18 +116,30 @@ Contributed to resolving a dependency regression affecting PyIceberg's row-filte
 
 **Open-Source Contributor | December 2026**
 
-Contributed regression testing coverage for a parsing library used extensively across the Python ecosystem.
+pyparsing is a pure-Python parsing library downloaded more than 400 million times a month.
 
-- Investigated a regression in `infix_notation` that affected Apache Iceberg's row-filter parser.
-- Developed a standalone grammar and a 128-test regression suite covering expressions, operator precedence, malformed inputs, exception propagation, and error locations.
-- Tested parsing behavior with and without packrat memoization.
-- Identified 34 failing test cases in pyparsing 3.3.3 and validated all 128 tests against the corrected version.
+- Investigated the `infix_notation` regression in pyparsing 3.3.3 that affected Apache Iceberg's row-filter parser.
+- Built a standalone grammar adapted from PyIceberg's row-filter parser and a 128-test regression suite covering expressions, operator precedence, malformed inputs, exception propagation, and error locations, run with and without packrat memoization.
+- The suite fails 34 tests on pyparsing 3.3.3 and passes all 128 on the fixed version. Merged by pyparsing's creator, Paul McGuire.
+- Fixed pyparsing's broken CI: the Python 3.9 job had been failing on every pull request because the runner no longer provided 3.9, cancelling all other jobs. Moved it to `ubuntu-24.04` and fixed a mypy type error. Merged.
 
-🔗 [Merged Pull Request #760 — Add parser test cases adapted from apache/iceberg-python](https://github.com/pyparsing/pyparsing/pull/760)
+🔗 [Merged Pull Request #760: Add parser test cases adapted from apache/iceberg-python](https://github.com/pyparsing/pyparsing/pull/760)
+
+🔗 [Merged Pull Request #765: Fix CI: run Python 3.9 on ubuntu-24.04, and fix mypy error](https://github.com/pyparsing/pyparsing/pull/765)
 
 **Technologies:**
 
-`Python` `Parser Testing` `Pytest` `Regression Testing` `Grammar Parsing`
+`Python` `Pytest` `Parser Testing` `Grammar Parsing` `Regression Testing` `GitHub Actions` `CI/CD` `mypy`
+
+---
+
+### 🔎 In Review
+
+| Project | Pull Request | What it does | Status |
+|---------|--------------|--------------|--------|
+| **Apache Airflow** | [#79126](https://github.com/apache/airflow/pull/79126) | Fixes a regression in the PostgreSQL provider where valid `bulk_dump` queries containing `$`, `;`, `/*` or `--` inside string literals were rejected as table names. Fuzz-tested against PostgreSQL's own parser (500,000 inputs) to keep SQL-injection protection intact. | Approved by a reviewer, awaiting maintainers |
+| **pyparsing** | [#762](https://github.com/pyparsing/pyparsing/pull/762) | Fixes `create_diagram()` crashing with railroad-diagrams 4.0 by passing `railroad.Diagram` only the arguments it accepts. | Maintainer: "changes look good", awaiting merge |
+| **SentrySearch** | [#110](https://github.com/ssrajadh/sentrysearch/pull/110) | Resets cached rotary-position (RoPE) state in the MLX embedding adapter so text queries don't reuse positions from earlier video embeddings. | Verified on Apple Silicon by the issue reporter, awaiting review |
 
 ---
 
