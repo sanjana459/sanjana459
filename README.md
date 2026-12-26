@@ -8,7 +8,7 @@
 
 🧠 Interested in distributed systems, applied AI, system reliability, and data infrastructure
 
-🌱 Open-source contributor to Apache Iceberg (PyIceberg) and pyparsing, with pull requests in review at Apache Airflow and pandera
+🌱 Open-source contributor to Apache Iceberg (PyIceberg), pyparsing and SentrySearch, with pull requests in review at Apache Airflow and pandera
 
 🌐 Portfolio: [sanjana-reddy-portfolio.vercel.app](https://sanjana-reddy-portfolio.vercel.app/)
 
@@ -87,7 +87,7 @@ Developed backend services, asynchronous media-processing pipelines, and LLM-pow
 
 ## 🌍 Open-Source Contributions
 
-**6 merged contributions across Apache Iceberg and pyparsing, plus 3 pull requests in review (December 2026).**
+**7 merged contributions across Apache Iceberg, pyparsing and SentrySearch, plus 2 pull requests in review (December 2026).**
 
 ### 🔹 Apache Iceberg (PyIceberg)
 
@@ -139,13 +139,30 @@ pyparsing is a pure-Python parsing library downloaded more than 400 million time
 
 ---
 
+### 🔹 SentrySearch
+
+**Open-Source Contributor | December 2026**
+
+SentrySearch is a semantic search tool for video footage that runs multimodal embedding models locally or through an API.
+
+- Fixed a bug in the MLX (Apple Silicon) backend where a text query's embedding depended on what ran before it: the model reused cached rotary-position (RoPE) state from an earlier video or image, so the same search could return a different vector.
+- Reset the cached state on every embedding call, following the fix proposed by the issue reporter. Video embeddings are unchanged, so existing search indexes stay valid.
+- Added regression tests that reproduce the caching behavior and check that a query gets the same vector before and after a video or an image. The issue reporter verified the fix on Apple Silicon. Merged.
+
+🔗 [Merged Pull Request #110: Reset cached rope state on every call so queries don't reuse video positions](https://github.com/ssrajadh/sentrysearch/pull/110)
+
+**Technologies:**
+
+`Python` `MLX` `Multimodal Embeddings` `Vector Search` `Pytest` `Regression Testing`
+
+---
+
 ### 🔎 In Review
 
 | Project | Pull Request | What it does | Status |
 |---------|--------------|--------------|--------|
 | **Apache Airflow** | [#79126](https://github.com/apache/airflow/pull/79126) | Fixes a regression in the PostgreSQL provider where valid `bulk_dump` queries containing `$`, `;`, `/*` or `--` inside string literals were rejected as table names. Fuzz-tested against PostgreSQL's own parser (500,000 inputs) to keep SQL-injection protection intact. | Approved by a reviewer, awaiting maintainers |
-| **SentrySearch** | [#110](https://github.com/ssrajadh/sentrysearch/pull/110) | Resets cached rotary-position (RoPE) state in the MLX embedding adapter so text queries don't reuse positions from earlier video embeddings. | Verified on Apple Silicon by the issue reporter, awaiting review |
-| **pandera** | [#2816](https://github.com/unionai-oss/pandera/pull/2816) | Fixes `Check.isin` / `Check.notin` crashing on the Polars backend when the allowed values mix integers and floats (issue [#2815](https://github.com/unionai-oss/pandera/issues/2815), which I reported). Adds 7 regression tests. | Awaiting review |
+| **pandera** | [#2816](https://github.com/unionai-oss/pandera/pull/2816) | Fixes `Check.isin` / `Check.notin` crashing on the Polars backend when the allowed values mix integers and floats (issue [#2815](https://github.com/unionai-oss/pandera/issues/2815), which I reported). The same fix covers the Narwhals backend. Adds 7 regression tests. | Approved by a maintainer, awaiting merge |
 
 ---
 
